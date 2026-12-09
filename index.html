@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#047857" />
+  <title>MYL Palakkad - Executive Camp App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Malayalam', sans-serif; background-color: #f3f4f6; }
+    .tab-active { color: #047857; border-top: 3px solid #047857; font-weight: 700; }
+  </style>
+</head>
+<body class="flex justify-center min-h-screen">
+
+  <!-- Mobile App Container -->
+  <div class="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col justify-between relative pb-20">
+
+    <!-- Top App Header -->
+    <header class="bg-gradient-to-r from-emerald-800 to-emerald-600 text-white p-4 sticky top-0 z-20 shadow-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs uppercase tracking-wider bg-emerald-900/60 px-2 py-0.5 rounded-full">പാലക്കാട് ജില്ലാ കമ്മിറ്റി</span>
+          <h1 class="text-lg font-bold mt-1">മുസ്ലിം യൂത്ത് ലീഗ് എക്സിക്യൂട്ടീവ് ക്യാമ്പ്</h1>
+        </div>
+        <button onclick="openAdminModal()" class="text-xs bg-white/20 hover:bg-white/30 px-2.5 py-1.5 rounded-lg font-medium">
+          Admin
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="p-4 flex-1 overflow-y-auto">
+
+      <!-- TAB 1: REGISTRATION -->
+      <section id="tab-register" class="space-y-4">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
+          <h2 class="text-base font-bold text-emerald-900">ക്യാമ്പ് രജിസ്ട്രേഷൻ</h2>
+          <p class="text-xs text-emerald-700 mt-0.5">പങ്കെടുക്കുന്ന ജില്ലാ-മണ്ഡലം ഭാരവാഹികൾ വിവരങ്ങൾ രേഖപ്പെടുത്തുക.</p>
+        </div>
+
+        <form id="regForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">പേര് *</label>
+            <input type="text" id="regName" required placeholder="ഉദാ: മുഹമ്മദ് റാഫി"
+              class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">വാട്സാപ്പ് / ഫോൺ നമ്പർ *</label>
+            <input type="tel" id="regPhone" required placeholder="10 അക്ക മൊബൈൽ നമ്പർ"
+              class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">നിയോജക മണ്ഡലം *</label>
+            <select id="regConstituency" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-white focus:ring-2 focus:ring-emerald-500 outline-none">
+              <option value="">മണ്ഡലം തിരഞ്ഞെടുക്കുക</option>
+              <option value="മണ്ണാർക്കാട്">മണ്ണാർക്കാട്</option>
+              <option value="കോങ്ങാട്">കോങ്ങാട്</option>
+              <option value="മലമ്പുഴ">മലമ്പുഴ</option>
+              <option value="പാലക്കാട്">പാലക്കാട്</option>
+              <option value="തരൂർ">തരൂർ</option>
+              <option value="ചിറ്റൂർ">ചിറ്റൂർ</option>
+              <option value="നെന്മാറ">നെന്മാറ</option>
+              <option value="ആലത്തൂർ">ആലത്തൂർ</option>
+              <option value="ഒറ്റപ്പാലം">ഒറ്റപ്പാലം</option>
+              <option value="ഷൊർണൂർ">ഷൊർണൂർ</option>
+              <option value="പട്ടാമ്പി">പട്ടാമ്പി</option>
+              <option value="തൃത്താല">തൃത്താല</option>
+              <option value="ജില്ലാ കമ്മിറ്റി">ജില്ലാ കമ്മിറ്റി ഭാരവാഹി</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">നിലവിലെ പദവി *</label>
+              <select id="regDesignation" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-white">
+                <option value="ജില്ലാ ഭാരവാഹി">ജില്ലാ ഭാരവാഹി</option>
+                <option value="ജില്ലാ എക്സിക്യൂട്ടീവ്">ജില്ലാ എക്സിക്യൂട്ടീവ്</option>
+                <option value="മണ്ഡലം പ്രസിഡന്റ്">മണ്ഡലം പ്രസിഡന്റ്</option>
+                <option value="മണ്ഡലം ജനറൽ സെക്രട്ടറി">മണ്ഡലം ജന. സെക്രട്ടറി</option>
+                <option value="മണ്ഡലം ട്രഷറർ">മണ്ഡലം ട്രഷറർ</option>
+                <option value="മറ്റ് ഭാരവാഹികൾ">മറ്റ് ഭാരവാഹികൾ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">ഭക്ഷണം</label>
+              <select id="regFood" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-white">
+                <option value="Non-Veg">നോൺ-വെജ് (Non-Veg)</option>
+                <option value="Veg">വെജ് (Veg)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="regBtn"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition">
+            രജിസ്ട്രേഷൻ പൂർത്തിയാക്കുക
+          </button>
+        </form>
+
+        <!-- Digital Pass Card (Shows after registration) -->
+        <div id="passCard" class="hidden bg-gradient-to-br from-emerald-900 to-emerald-700 text-white rounded-2xl p-4 shadow-lg border-2 border-emerald-400 mt-4">
+          <div class="flex justify-between items-center border-b border-emerald-500/50 pb-2">
+            <span class="text-xs font-bold tracking-wider uppercase">DIGITAL ENTRY PASS</span>
+            <span id="passId" class="bg-white text-emerald-900 text-xs font-extrabold px-2 py-0.5 rounded">#MYL-001</span>
+          </div>
+          <div class="mt-3">
+            <p class="text-xs text-emerald-200">പ്രതിനിധിയുടെ പേര്</p>
+            <h3 id="passName" class="text-lg font-bold">---</h3>
+            <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
+              <div>
+                <span class="text-emerald-200 block">മണ്ഡലം</span>
+                <span id="passConstituency" class="font-semibold">---</span>
+              </div>
+              <div>
+                <span class="text-emerald-200 block">പദവി</span>
+                <span id="passDesignation" class="font-semibold">---</span>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-emerald-200 mt-3 text-center bg-black/20 py-1 rounded">
+            ക്യാമ്പ് രജിസ്ട്രേഷൻ കൗണ്ടറിൽ ഈ പാസ് കാണിക്കുക (Screenshot എടുത്ത് സൂക്ഷിക്കുക)
+          </p>
+        </div>
+      </section>
+
+      <!-- TAB 2: MEMBER OPINIONS / FEEDBACK -->
+      <section id="tab-feedback" class="hidden space-y-4">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
+          <h2 class="text-base font-bold text-amber-900">അംഗങ്ങളുടെ അഭിപ്രായങ്ങളും നിർദ്ദേശങ്ങളും</h2>
+          <p class="text-xs text-amber-800 mt-0.5">ക്യാമ്പിൽ ചർച്ച ചെയ്യേണ്ട വിഷയങ്ങളും സംഘടനാ നിർദ്ദേശങ്ങളും പങ്കുവെക്കുക.</p>
+        </div>
+
+        <form id="feedbackForm" class="space-y-3">
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">വിഷയ മേഖല *</label>
+            <select id="fbTopic" required class="w-full border border-gray-300 rounded-lg p-2.5 text-sm bg-white">
+              <option value="സംഘടനാ ശാക്തീകരണം">സംഘടനാ ശാക്തീകരണം & പുനഃസംഘടന</option>
+              <option value="വാർഷിക പ്രവർത്തന കലണ്ടർ">വാർഷിക പ്രവർത്തന കലണ്ടർ</option>
+              <option value="കാർഷിക-വന്യമൃഗ വിഷയങ്ങൾ">കാർഷിക പ്രതിസന്ധി & വന്യമൃഗ ശല്യം</option>
+              <option value="യുവജന തൊഴിൽ-വിദ്യാഭ്യാസം">യുവജന തൊഴിലില്ലായ്മ & കരിയർ ഗൈഡൻസ്</option>
+              <option value="വൈറ്റ് ഗാർഡ് & സൈബർ വിംഗ്">വൈറ്റ് ഗാർഡ് & സൈബർ വിംഗ് പ്രവർത്തനം</option>
+              <option value="മറ്റ് നിർദ്ദേശങ്ങൾ">മറ്റ് പൊതു നിർദ്ദേശങ്ങൾ</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-700 mb-1">നിങ്ങളുടെ അഭിപ്രായം / നിർദ്ദേശം *</label>
+            <textarea id="fbText" rows="4" required placeholder="നിങ്ങളുടെ നിർദ്ദേശങ്ങൾ വ്യക്തമായി ഇവിടെ എഴുതുക..."
+              class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:ring-2 focus:ring-emerald-500 outline-none"></textarea>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">പേര് (നിർബന്ധമില്ല)</label>
+              <input type="text" id="fbName" placeholder="Anonymous ആയി അയക്കാം"
+                class="w-full border border-gray-300 rounded-lg p-2 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1">മണ്ഡലം</label>
+              <input type="text" id="fbConstituency" placeholder="ഉദാ: മണ്ണാർക്കാട്"
+                class="w-full border border-gray-300 rounded-lg p-2 text-sm" />
+            </div>
+          </div>
+
+          <button type="submit" id="fbBtn"
+            class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl shadow transition">
+            അഭിപ്രായം സമർപ്പിക്കുക
+          </button>
+        </form>
+      </section>
+
+      <!-- TAB 3: POST-CAMP OUTPUT -->
+      <section id="tab-output" class="hidden space-y-4">
+        <div class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 flex justify-between items-center">
+          <div>
+            <h2 class="text-base font-bold text-blue-900">ക്യാമ്പ് ഔട്ട്പുട്ട് & തീരുമാനങ്ങൾ</h2>
+            <p class="text-xs text-blue-800 mt-0.5">ക്യാമ്പിൽ അംഗീകരിച്ച പ്രമേയങ്ങളും കർമ്മപദ്ധതികളും.</p>
+          </div>
+          <button onclick="loadOutputs()" class="text-xs bg-blue-600 text-white px-2.5 py-1.5 rounded-lg">Refresh</button>
+        </div>
+
+        <div id="outputList" class="space-y-3">
+          <p class="text-center text-sm text-gray-500 py-6">വിവരങ്ങൾ ലോഡ് ചെയ്യുന്നു...</p>
+        </div>
+      </section>
+
+      <!-- ADMIN PANEL SECTION -->
+      <section id="tab-admin" class="hidden space-y-4">
+        <div class="bg-gray-900 text-white rounded-xl p-3.5 flex justify-between items-center">
+          <div>
+            <h2 class="text-sm font-bold">അഡ്മിൻ ഡാഷ്‌ബോർഡ്</h2>
+            <p class="text-xs text-gray-300">ഡാറ്റ ഡൗൺലോഡ് & ഔട്ട്പുട്ട് പബ്ലിഷിംഗ്</p>
+          </div>
+          <button onclick="switchTab('register')" class="text-xs bg-gray-700 px-2.5 py-1 rounded">Close</button>
+        </div>
+
+        <!-- Stats & CSV Export -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl text-center">
+            <span class="text-xs text-emerald-700 block">ആകെ രജിസ്ട്രേഷൻ</span>
+            <strong id="statRegCount" class="text-2xl text-emerald-900">0</strong>
+            <button onclick="exportCSV('registrations')" class="mt-2 w-full text-xs bg-emerald-700 text-white py-1.5 rounded-lg">
+              Excel (CSV) ഡൗൺലോഡ്
+            </button>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl text-center">
+            <span class="text-xs text-amber-700 block">ലഭിച്ച അഭിപ്രായങ്ങൾ</span>
+            <strong id="statFbCount" class="text-2xl text-amber-900">0</strong>
+            <button onclick="exportCSV('feedback')" class="mt-2 w-full text-xs bg-amber-600 text-white py-1.5 rounded-lg">
+              അഭിപ്രായങ്ങൾ ഡൗൺലോഡ്
+            </button>
+          </div>
+        </div>
+
+        <!-- Publish Camp Output Form -->
+        <div class="border border-gray-200 rounded-xl p-3.5 bg-gray-50 space-y-2.5">
+          <h3 class="text-sm font-bold text-gray-800">പുതിയ ക്യാമ്പ് ഔട്ട്പുട്ട് പ്രസിദ്ധീകരിക്കുക</h3>
+          <select id="outCategory" class="w-full border border-gray-300 rounded-lg p-2 text-sm bg-white">
+            <option value="പ്രമേയം (Resolution)">പ്രമേയം (Resolution)</option>
+            <option value="പ്രവർത്തന കലണ്ടർ (Action Calendar)">പ്രവർത്തന കലണ്ടർ (Action Calendar)</option>
+            <option value="സംഘടനാ തീരുമാനം">സംഘടനാ തീരുമാനം</option>
+          </select>
+          <input type="text" id="outTitle" placeholder="തലക്കെട്ട് (ഉദാ: പ്രമേയം 1 - നെല്ല് സംഭരണം)"
+            class="w-full border border-gray-300 rounded-lg p-2 text-sm" />
+          <textarea id="outDetails" rows="4" placeholder="പൂർണ്ണ വിവരങ്ങൾ ഇവിടെ ചേർക്കുക..."
+            class="w-full border border-gray-300 rounded-lg p-2 text-sm"></textarea>
+          <button onclick="publishOutput()" class="w-full bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm">
+            ഔട്ട്പുട്ട് പ്രസിദ്ധീകരിക്കുക
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 w-full max-w-md bg-white border-t border-gray-200 grid grid-cols-3 text-center text-xs z-30 shadow-lg">
+      <button onclick="switchTab('register')" id="nav-register" class="py-3 flex flex-col items-center gap-1 tab-active">
+        <span>📝</span>
+        <span>രജിസ്ട്രേഷൻ</span>
+      </button>
+      <button onclick="switchTab('feedback')" id="nav-feedback" class="py-3 flex flex-col items-center gap-1 text-gray-500">
+        <span>💬</span>
+        <span>അഭിപ്രായം</span>
+      </button>
+      <button onclick="switchTab('output')" id="nav-output" class="py-3 flex flex-col items-center gap-1 text-gray-500">
+        <span>📢</span>
+        <span>ക്യാമ്പ് ഔട്ട്പുട്ട്</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <script>
+    // നിങ്ങളുടെ Supabase URL ഉം ANON KEY ഉം താഴെ നൽകുക
+    const SUPABASE_URL = 'https://ljxsqkjhpfquvdyqonvn.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...';
+    const ADMIN_PIN = '2026'; // അഡ്മിൻ പാസ്‌കോഡ്
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      ['register', 'feedback', 'output', 'admin'].forEach(t => {
+        document.getElementById('tab-' + t).classList.add('hidden');
+        const navBtn = document.getElementById('nav-' + t);
+        if (navBtn) {
+          navBtn.classList.remove('tab-active');
+          navBtn.classList.add('text-gray-500');
+        }
+      });
+      document.getElementById('tab-' + tabName).classList.remove('hidden');
+      const activeNav = document.getElementById('nav-' + tabName);
+      if (activeNav) {
+        activeNav.classList.add('tab-active');
+        activeNav.classList.remove('text-gray-500');
+      }
+      if (tabName === 'output') loadOutputs();
+    }
+
+    // 1. Submit Registration
+    document.getElementById('regForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('regBtn');
+      btn.disabled = true; btn.innerText = 'രജിസ്റ്റർ ചെയ്യുന്നു...';
+
+      const payload = {
+        full_name: document.getElementById('regName').value.trim(),
+        phone: document.getElementById('regPhone').value.trim(),
+        constituency: document.getElementById('regConstituency').value,
+        designation: document.getElementById('regDesignation').value,
+        food_preference: document.getElementById('regFood').value
+      };
+
+      const { data, error } = await sb.from('camp_registrations').insert([payload]).select();
+      btn.disabled = false; btn.innerText = 'രജിസ്ട്രേഷൻ പൂർത്തിയാക്കുക';
+
+      if (error) {
+        alert('പിശക് സംഭവിച്ചു: ' + error.message);
+        return;
+      }
+
+      // Show Digital Pass
+      const record = data[0];
+      document.getElementById('passId').innerText = '#MYL-' + String(record.id).padStart(3, '0');
+      document.getElementById('passName').innerText = record.full_name;
+      document.getElementById('passConstituency').innerText = record.constituency;
+      document.getElementById('passDesignation').innerText = record.designation;
+      document.getElementById('passCard').classList.remove('hidden');
+      document.getElementById('regForm').reset();
+    });
+
+    // 2. Submit Member Opinion / Feedback
+    document.getElementById('feedbackForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('fbBtn');
+      btn.disabled = true; btn.innerText = 'സമർപ്പിക്കുന്നു...';
+
+      const payload = {
+        topic: document.getElementById('fbTopic').value,
+        suggestion: document.getElementById('fbText').value.trim(),
+        member_name: document.getElementById('fbName').value.trim() || 'Anonymous',
+        constituency: document.getElementById('fbConstituency').value.trim() || '-'
+      };
+
+      const { error } = await sb.from('camp_feedback').insert([payload]);
+      btn.disabled = false; btn.innerText = 'അഭിപ്രായം സമർപ്പിക്കുക';
+
+      if (error) {
+        alert('പിശക് സംഭവിച്ചു: ' + error.message);
+        return;
+      }
+
+      alert('നിങ്ങളുടെ അഭിപ്രായം വിജയകരമായി രേഖപ്പെടുത്തിയിരിക്കുന്നു!');
+      document.getElementById('feedbackForm').reset();
+    });
+
+    // 3. Load Post-Camp Outputs
+    async function loadOutputs() {
+      const container = document.getElementById('outputList');
+      container.innerHTML = '<p class="text-center text-sm text-gray-500 py-4">ലോഡ് ചെയ്യുന്നു...</p>';
+
+      const { data, error } = await sb.from('camp_outputs').select('*').order('id', { ascending: false });
+      if (error) {
+        container.innerHTML = '<p class="text-center text-sm text-red-500">വിവരങ്ങൾ ലഭ്യമായില്ല.</p>';
+        return;
+      }
+      if (!data || data.length === 0) {
+        container.innerHTML = '<div class="text-center bg-gray-50 p-6 rounded-xl border border-dashed border-gray-300 text-sm text-gray-600">ക്യാമ്പ് തീരുമാനങ്ങളും പ്രമേയങ്ങളും ക്യാമ്പിന് ശേഷം ഇവിടെ പ്രസിദ്ധീകരിക്കുന്നതാണ്.</div>';
+        return;
+      }
+
+      container.innerHTML = data.map(item => `
+        <div class="border border-gray-200 rounded-xl p-3.5 shadow-sm bg-white">
+          <span class="text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">${item.category}</span>
+          <h3 class="text-sm font-bold text-gray-900 mt-1.5">${item.title}</h3>
+          <p class="text-xs text-gray-700 mt-1.5 whitespace-pre-line leading-relaxed">${item.details}</p>
+        </div>
+      `).join('');
+    }
+
+    // 4. Admin Functions
+    async function openAdminModal() {
+      const pin = prompt('അഡ്മിൻ പാസ്‌കോഡ് നൽകുക:');
+      if (pin !== ADMIN_PIN) {
+        if (pin !== null) alert('തെറ്റായ പാസ്‌കോഡ്!');
+        return;
+      }
+      switchTab('admin');
+      const { count: regCount } = await sb.from('camp_registrations').select('*', { count: 'exact', head: true });
+      const { count: fbCount } = await sb.from('camp_feedback').select('*', { count: 'exact', head: true });
+      document.getElementById('statRegCount').innerText = regCount || 0;
+      document.getElementById('statFbCount').innerText = fbCount || 0;
+    }
+
+    async function publishOutput() {
+      const category = document.getElementById('outCategory').value;
+      const title = document.getElementById('outTitle').value.trim();
+      const details = document.getElementById('outDetails').value.trim();
+      if (!title || !details) return alert('തലക്കെട്ടും വിവരങ്ങളും നൽകുക.');
+
+      const { error } = await sb.from('camp_outputs').insert([{ category, title, details }]);
+      if (error) return alert('പിശക്: ' + error.message);
+
+      alert('ക്യാമ്പ് ഔട്ട്പുട്ട് പ്രസിദ്ധീകരിച്ചു!');
+      document.getElementById('outTitle').value = '';
+      document.getElementById('outDetails').value = '';
+    }
+
+    async function exportCSV(type) {
+      const table = type === 'registrations' ? 'camp_registrations' : 'camp_feedback';
+      const { data, error } = await sb.from(table).select('*').order('id', { ascending: true });
+      if (error || !data || data.length === 0) return alert('ഡൗൺലോഡ് ചെയ്യാൻ ഡാറ്റ ലഭ്യമല്ല.');
+
+      const headers = Object.keys(data[0]);
+      const csvRows = [
+        headers.join(','),
+        ...data.map(row => headers.map(h => `"${String(row[h] ?? '').replace(/"/g, '""')}"`).join(','))
+      ];
+      const blob = new Blob(["\uFEFF" + csvRows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MYL_Camp_${type}.csv`;
+      a.click();
+    }
+  </script>
+</body>
+</html>
